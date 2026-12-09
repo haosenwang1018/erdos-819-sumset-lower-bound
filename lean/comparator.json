@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos819.erdos_819_limsup",
+    "Erdos819.erdos_819_liminf_of_prime_gaps"
+  ],
+  "definition_names": [
+    "Erdos819.PrimeGapHypothesis"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

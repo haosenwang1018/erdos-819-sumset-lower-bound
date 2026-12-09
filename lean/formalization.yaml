@@ -1,0 +1,97 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Breaking the 1991 Erdős–Freud 3/8 Lower Bound for Erdős Problem #819"
+  description: >-
+    Zero-sorry Lean 4 formalization of the improved lower bound (5*sqrt(2) - 4)/8 ~= 0.383883 > 3/8
+    for Erdős Problem #819 (maximal size of |(A + A) cap [1, N]| for A subset {1, ..., N} of size
+    floor(sqrt(N))). Includes Ruzsa's Sidon set construction in Z/p(p-1)Z, second-order Bonferroni,
+    the cyclic-shift overlap lemma, the unconditional limsup lower bound, and the full liminf lower
+    bound modulo the prime-gap corollary of the Prime Number Theorem. Uses only standard Lean axioms
+    (propext, Classical.choice, Quot.sound).
+  authors:
+    - "Haosen Wang"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Haosen Wang"
+
+classification:
+  arxiv: ["math.NT", "math.CO"]
+  msc2020: ["11B13", "11B30", "05D05"]
+
+sources:
+  - title: "Erdős Problem #819"
+    contributors:
+      - name: "Thomas F. Bloom"
+        role: "editor"
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+      - name: "Robert Freud"
+        role: "problem-proposer"
+    id: "https://www.erdosproblems.com/819"
+    type: "web post"
+    location: "https://www.erdosproblems.com/819"
+    relationship: "background"
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Breaking the 1991 Erdős–Freud 3/8 Lower Bound for Erdős Problem #819"
+    authors:
+      - "Haosen Wang"
+    id: "https://doi.org/10.5281/zenodo.24987419"
+    type: "preprint"
+    location: "https://doi.org/10.5281/zenodo.24987419"
+    relationship: "formalizes"
+    license: "CC-BY-4.0"
+    author_endorsement: "self"
+
+status:
+  scope: >-
+    Formalizes the complete combinatorial and number-theoretic proof of the (5*sqrt(2) - 4)/8
+    lower bound for Erdős Problem #819: exact finite prime bound (erdos_819_prime_bound),
+    unconditional limsup >= (5*sqrt(2) - 4)/8 (erdos_819_limsup), and full liminf >= (5*sqrt(2) - 4)/8
+    assuming standard PNT prime gaps (erdos_819_liminf_of_prime_gaps).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini", "Claude Opus"]
+      framework: "Antigravity"
+      tool_setup: "AI-assisted mathematical proof discovery, independent Python verification, and Lean 4 formalization"
+      cost:
+        wall_time: "~1 day"
+        spend_usd: "subscription-based"
+        hardware: "Apple Silicon local machine"
+      prompting_notes: "Iterative construction discovery, independent Python verification (verify_819.py), and Lean 4 formalization"
+  spend_usd: "subscription-based"
+  notes: "Human-directed problem selection, auditing, and submission; AI-assisted proof construction and Lean 4 formalization."
+
+fidelity:
+  divergences: >-
+    Uses Mathlib Finset.Icc 1 N for {1, ..., N}, Nat.sqrt N for floor(sqrt(N)), and Finset.add (A + A)
+    for the pointwise sumset. Since Mathlib v4.35.0-rc2 does not yet include the Prime Number Theorem,
+    the unconditional theorem proves limsup >= (5*sqrt(2)-4)/8 using Nat.exists_infinite_primes, while
+    the full liminf theorem takes the standard PNT prime-gap corollary (PrimeGapHypothesis) as an explicit hypothesis.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Haosen Wang"
+  notes: "Cross-checked with independent Python verifier (verify_819.py) and kernel-checked in Lean 4 with #print axioms."
+
+alignment:
+  namespace: "Erdos819"
+  statements:
+    - source: "Erdős Problem #819 (unconditional limsup > 3/8)"
+      lean: "Erdos819.erdos_819_limsup"
+      module: "Challenge"
+      status: "proved"
+    - source: "Erdős Problem #819 (full liminf > 3/8 modulo PNT prime gaps)"
+      lean: "Erdos819.erdos_819_liminf_of_prime_gaps"
+      module: "Challenge"
+      status: "proved"
+
+acknowledgements: "Mathlib4 community, Thomas F. Bloom (erdosproblems.com)."
